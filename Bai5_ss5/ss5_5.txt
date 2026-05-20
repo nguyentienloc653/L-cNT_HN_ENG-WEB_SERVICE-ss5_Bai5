@@ -1,0 +1,11 @@
+Base Url: http://localhost:8080/products
+| Endpoint                | Method | Mô tả                       | Request mẫu                                          | Response body mẫu (thành công)                    | Status Code                   |
+| ----------------------- | ------ | --------------------------- | ---------------------------------------------------- | ------------------------------------------------- | ----------------------------- |
+|  /products              | GET    | Lấy tất cả sản phẩm         | Không có body                                        |  { "id": 1, "name": "PC", "price": 2000.0 },...   | 200 OK                        |
+|  /products/{productId}  | GET    | Lấy sản phẩm theo id        |  /products/1                                         |  { "id": 1, "name": "PC", "price": 2000.0 }       | 200 OK, 404 Not Found         |
+|  /products              | POST   | Thêm sản phẩm mới           |  { "name": "PC Gaming", "price": 500 }               |  { "id": 2, "name": "PC Gaming", "price": 500 }   | 201 Created, 400 Bad Request  |
+|  /products/{productId}  | PUT    | Cập nhật toàn bộ sản phẩm   |  { "name": PC rename", "price": 3000 }               |  { "id": 1, "name": "PC rename", "price": 3000 }  | 200 OK, 404 Not Found         |
+|  /products/{productId}  | PATCH  | Cập nhật một phần sản phẩm  |  { "name": "PC ABC" }                                |  { "id": 1, "name": "PC ABC", "price": 500 }      | 200 OK, 400 Bad Request       |
+|  /products/{productId}  | DELETE | Xóa sản phẩm theo id        |  /products/1                                         | Không có body                                     | 204 No Content, 404 Not Found |
+|  /products/999          | GET    | Kiểm tra id không tồn tại   |  /products/999                                       | Không có body                                     | 404 Not Found                 |
+|  /products              | POST   | Kiểm tra validation dữ liệu |  { "name": "", "price": -10 }                        | Thông báo lỗi validation                          | 400 Bad Request               |
